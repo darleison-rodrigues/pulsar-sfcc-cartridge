@@ -1,0 +1,25 @@
+<isset name="sitePreferences" value="${require('dw/system/Site').getCurrent().getPreferences().getCustom()}" scope="page" />
+<isif condition="${'pulsarEnabled' in sitePreferences && sitePreferences.pulsarEnabled}">
+    <script>
+        (function() {
+            window.__pulsar_context = window.__pulsar_context || {};
+            var shopperContext = {
+                "customer_id": '${pdict.pulsarAccountInfo ? pdict.pulsarAccountInfo.customer_id : ''}',
+                "customer_groups": '${pdict.pulsarAccountInfo ? pdict.pulsarAccountInfo.customer_groups : ''}',
+                "order_id": '${pdict.pulsarOrder ? pdict.pulsarOrder.order_id : ''}',
+                "order_token": '${pdict.pulsarOrder ? pdict.pulsarOrder.order_token : ''}',
+                "coupon_codes": '${pdict.pulsarOrder ? pdict.pulsarOrder.coupon_codes : ''}',
+                "promotions": '${pdict.pulsarOrder ? pdict.pulsarOrder.promotions : ''}',
+                "cart_id": '${pdict.pulsarCart ? pdict.pulsarCart.cart_id : ''}',
+            };
+
+            // Filter out empty values and merge into global context
+            Object.keys(shopperContext).forEach(function(key) {
+                var val = shopperContext[key];
+                if (val && val !== 'null' && val !== 'undefined' && val !== '') {
+                    window.__pulsar_context[key] = val;
+                }
+            });
+        })();
+    </script>
+</isif>

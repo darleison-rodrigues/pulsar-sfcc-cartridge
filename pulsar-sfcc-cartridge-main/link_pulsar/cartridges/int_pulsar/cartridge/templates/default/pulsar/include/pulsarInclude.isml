@@ -1,0 +1,17 @@
+<isset name="sitePreferences" value="${require('dw/system/Site').getCurrent().getPreferences().getCustom()}" scope="page" />
+<isif condition="${'pulsarEnabled' in sitePreferences && sitePreferences.pulsarEnabled}">
+    <iscomment> Pulsar JS SDK </iscomment>
+    <script src="https://cdn.pulsar.com/sdk/pulsar.js" async></script>
+    
+    <isif condition="${sitePreferences.pulsarAgentEnabled}">
+        <iscomment> Pulsar Agent for Real-Time Deals </iscomment>
+        <script src="https://cdn.pulsar.com/agent/agent.js" async></script>
+    </isif>
+
+    <iscomment> Initialization Bridge </iscomment>
+    <script src="${URLUtils.staticURL('/js/pulsar-init.js')}" 
+            id="pulsar-setup"
+            data-context="${pdict.pulsarContext}" 
+            data-client-id="${sitePreferences.pulsarClientId}">
+    </script>
+</isif>
